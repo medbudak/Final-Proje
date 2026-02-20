@@ -1,0 +1,307 @@
+:root {
+    --bg: #0a0f1f; /*Sayfa arka plan rengi */
+    --text: #dce6ff; /*Yazı rengi*/
+    --card: #11182d; /*Kart arka plan rengi*/
+    --accent: #3b82f6;/*Ana mavi neon rengi*/
+    --glow: #4ea3ff; /*Işık efekti*/
+}
+
+[data-theme="light"] {
+    --bg: #e9f1ff;  
+    --text: #0a0f1f;
+    --card: #ffffff;
+    --accent: #3b82f6;
+    --glow: #3b82f6;
+}
+
+body {
+    margin: 0; /* Sayfanın kenar boşluklarını kaldırır*/
+    font-family: 'Segoe UI', sans-serif;
+    background: var(--bg); /*Arka plan değişkeni*/
+    color: var(--text); /*Yazı rengi*/
+    transition: 0.3s;
+}
+
+/* Tema Butonu */
+.theme-btn {
+    margin-left: 20px;
+    padding: 10px 14px;
+    border-radius: 50%;
+    border: none;
+    background: var(--accent); /*Mavi neon*/
+    color: white;
+    cursor: pointer;
+    font-size: 18px;
+    box-shadow: 0 0 12px var(--glow); /*Glow efekti*/
+    transition: 0.3s;
+}
+
+.theme-btn:hover {
+    box-shadow: 0 0 20px var(--glow);
+}
+
+
+.resimlogo {
+    height: 40px; /*Logo yüksekliği*/
+    margin-right: 20px; /*Sağ boşluk*/
+}
+
+.navbar {
+    display: flex; /*Logo ve menüyü yan yana dizer*/
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    background: rgba(10, 15, 31, 0.7);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--glow);
+    box-shadow: 0 0 15px rgba(78,163,255,0.3);
+}
+
+.menu {
+    display: flex;
+    gap: 1rem; /*Elemanlar arası boşluk*/
+    list-style: none; /* Liste noktalarını kaldırır*/
+}
+
+.menu li a {
+    color: var(--text);
+    padding: 8px 12px;
+    border-radius: 6px;
+    transition: 0.3s;
+    text-decoration: none; /*Alt çizgiyi kadırır*/
+    font-weight: bold;
+}
+
+.menu li a:hover {
+    background: var(--accent);
+    color: white;
+    box-shadow: 0 0 12px var(--glow);
+}
+
+.hero {
+    padding: 3rem 1rem;
+    text-align: center;
+}
+
+button {
+    background: var(--accent);
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px; /*Köşeleri yuvarlatır*/
+    cursor: pointer; /*İmleç el simgesi olur*/
+    transition: 0.3s; /*Hover geçiş efekti*/
+    box-shadow: 0 0 10px var(--glow);
+}
+
+button:hover {
+    transform: scale(1.05); /*Hover'da biraz büyür*/
+    box-shadow: 0 0 20px var(--glow); /*Gölge efekti*/
+}
+
+.hizmetler {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 sütun*/
+    gap: 1rem;
+    padding: 2rem;
+}
+
+.hizmet {
+    background: var(--card);
+    padding: 1rem;
+    border-radius: 10px;
+    text-align: center;
+    transition: all 0.3s ease; /*Hover geçiş efekti*/
+    border: 1px solid var(--glow);
+    box-shadow: 0 0 10px rgba(78,163,255,0.2);
+}
+
+.hizmet:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 25px var(--glow);
+}
+
+.team {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 30px;
+    padding: 40px 20px;
+}
+
+.card {
+    width: 260px;
+    height: 340px;
+    perspective: 1000px; /*3D görünüm için*/
+    border-radius: 12px;
+}
+
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.8s ease;  /*Animasyon süresi*/
+    transform-style: preserve-3d; /*3D dönüşüm*/
+}
+
+.card:hover .card-inner {
+    transform: rotateY(180deg); /* Hover'da kart döner */
+}
+
+.card-front,
+.card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 12px;
+    backface-visibility: hidden; /*Arka yüz gizlenir*/
+    background: var(--card);
+    border: 1px solid var(--glow);
+    box-shadow: 0 0 15px rgba(78,163,255,0.3);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.card-front img {
+    width: 100%; /*Resim kartı kaplar*/
+    height: 200px;
+    object-fit: contain;  /*Resmi kırpmadan yerleştirir*/
+    border-bottom: 1px solid var(--glow);
+    border-radius: 12px 12px 0 0;
+}
+
+
+.card-back {
+    transform: rotateY(180deg); /*Arka yüz döner*/
+    text-align: center;
+    padding: 20px;
+}
+
+
+.card-front h3,
+.card-back h3 {
+    margin-top: 10px;
+    color: var(--text);
+    text-shadow: 0 0 8px var(--glow);
+}
+
+/* Quote-Module */
+.quote-module {
+    padding: 20px;
+    background: var(--card);
+    margin: 2rem;
+    border-radius: 10px;
+    border: 1px solid var(--glow);
+    box-shadow: 0 0 15px rgba(78,163,255,0.3);
+}
+
+.quote-grid label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--card);
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid var(--glow);
+    box-shadow: 0 0 10px rgba(78,163,255,0.2);
+}
+
+.quote-grid input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+
+
+.quote-module input {
+    padding: 8px;
+    width: 100%;
+    border-radius: 6px;
+    border: 1px solid var(--glow);
+    background: #0f162c;
+    color: var(--text);
+}
+/* task2.html */
+.pricing-wrapper {
+  display: flex; /* Kartları yan yana dizmek için Flex kullanımı */
+  justify-content: center; /* Ortalamak için */
+  gap: 1rem; /* Kartlar arası boşluk */
+  list-style: none; /* Liste işaretlerini kaldırmak için */
+  padding: 2rem; /* Üstten ve alttan boşluk vermek için */
+  flex-wrap: wrap; /* Küçük ekranlarda kartların alt alta düşmesi için*/
+}
+
+.card-body {
+  background: transparent;
+  border: 1px solid #ddd;
+  padding: 1rem;
+  flex: 1; /* Kartların eşit genişlikte olması için */
+  text-align: center;
+}
+
+footer {
+  text-align: center;
+}
+
+
+.converter {
+    background: var(--card);
+    padding: 20px;
+    border-radius: 10px;
+    width: 300px;
+    margin: auto;
+    text-align: center;
+    border: 1px solid var(--glow);
+    box-shadow: 0 0 15px rgba(78,163,255,0.3);
+}
+
+.converter select, .converter input {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 10px;
+    background: #0f162c;
+    color: var(--text);
+    border: 1px solid var(--glow);
+    border-radius: 6px;
+}
+
+#topBtn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    padding: 12px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: white;
+    border: none;
+    display: none;
+    cursor: pointer;
+    box-shadow: 0 0 15px var(--glow);
+}
+
+/* Responsive Media */
+@media (max-width: 768px) {
+  .hero {
+    flex-direction: column; /* Mobilde resim üstte, yazı altta */
+  }
+
+  .hizmetler {
+    grid-template-columns: repeat(2, 1fr); /* Tablet için 2 sütun */
+  }
+
+  .pricing-wrapper {
+    flex-direction: column;
+    align-items: center; /* Mobilde kartlar alt alta */
+  }
+}
+
+@media (max-width: 480px) {
+  .hizmetler {
+    grid-template-columns: 1fr; /* Mobilde tek sütun */
+  }
+}

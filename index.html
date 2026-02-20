@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q-Line Gaming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <img src="2.png" class="resimlogo">
+                <span><b>Q-LINE GAMING</b></span>
+            </div>
+
+            <ul class="menu">
+                <li><a href="#">Anasayfa</a></li>
+                <li><a href="#hizmet">Hizmetlerimiz</a></li>
+                <li><a href="#about2">Hakkımızda</a></li>
+                <li><a href="team.html">Ekibimiz</a></li>
+                <li><a href="#iletisim">İletişim</a></li>
+            </ul>
+            <button id="themeToggle" class="theme-btn">🌙</button>
+        </nav>
+    </header>
+    <main>
+        <section class="hero">
+            <div class="metin">
+                <h1>"Q-Line Gaming", siz ne hayal ederseniz odur.</h1>
+                <h2>Hayalindeki oyunu bizimle geliştir.</h2>
+                <h4>Oyun dünyasında yeni bir yolculuğa çıkmaya hazır mısın?</h4>
+                <button class="cta-btn">Hazırım!</button>
+            </div>
+        </section>
+        <!-- HİZMETLER -->
+        <section class="hizmetler-bölümü" id="hizmet">
+            <h2>Hizmetlerimiz</h2>
+            <div class="hizmetler">
+                <div class="hizmet">Mobil Oyun Geliştirme</div>
+                <div class="hizmet">PC Oyun Tasarımı</div>
+                <div class="hizmet">VR Deneyimleri</div>
+                <div class="hizmet">Oyun Test & QA</div>
+                <div class="hizmet">Yayınlama Danışmanlığı</div>
+                <div class="hizmet">Destek & Güncellemeler</div>
+            </div>
+        </section>
+        <!-- MALİYET HESAPLAMA -->
+        <section class="quote-module">
+            <h2>Maliyet Hesaplama Aracı</h2>
+            <div class="quote-grid">
+                <label>Oyun Sayısı:
+                    <input type="number" id="gameCount" min="1" placeholder="Örn: 5">
+                </label>
+
+                <label>SSD Alanı:
+                    <input type="number" id="SSD" min="1" placeholder="Örn: 50">
+                </label>
+
+                <label><input type="checkbox" id="seoService"> SEO Hizmeti</label>
+                <label><input type="checkbox" id="gameSupport"> Oyun Geliştirme Desteği</label>
+            </div>
+
+            <button id="btnHesapla">Hesapla</button>
+            <p id="result"></p>
+        </section>
+        <!-- ÇEVİRİCİ -->
+        <section id="microapp">
+            <h2>Döviz Çevirici</h2>
+            <div class="converter">
+                <input id="amount" type="number" placeholder="Miktar">
+                <select id="fromCurrency">
+                    <option value="USD">USD</option>
+                    <option value="TRY">TRY</option>
+                    <option value="EUR">EUR</option>
+                </select>
+                <select id="toCurrency">
+                    <option value="TRY">TRY</option>
+                    <option value="USD">USD</option>
+                    <option value="EUR">EUR</option>
+                </select>
+                <button onclick="convert()">Çevir</button>
+                <p id="result2"></p>
+            </div>
+        </section>
+        <!-- HAKKIMIZDA -->
+        <section class="about" id="about2">
+            <h2>Hakkımızda</h2>
+            <p>
+                Q-Line Gaming, hayalinizdeki oyunları gerçeğe dönüştürmek için kurulmuş yenilikçi bir oyun stüdyosudur.
+                Mobil, PC ve VR platformlarında profesyonel deneyimler sunuyoruz.
+            </p>
+        </section>
+        <!-- İLETİŞİM -->
+        <section class="contact" id="iletisim">
+            <h2>İletişim</h2>
+            <ul>
+                <li>Adres: İstanbul, Türkiye</li>
+                <li>Telefon: 0542 211 41 50</li>
+                <li>E-posta: m.budak378@gmail.com</li>
+            </ul>
+        </section>
+    </main>
+    <button id="topBtn">↑</button>
+    <!--FOOTER-->
+    <footer>
+        <p>&copy; 2026 Q-Line Gaming</p>
+        <a href="task2.html" class="price">Paket Fiyatlarını Görmek İçin Tıklayın</a>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
